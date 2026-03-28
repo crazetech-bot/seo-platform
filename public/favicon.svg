@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="trend" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect rx="14" width="64" height="64" fill="url(#bg)"/>
+  <!-- Magnifying glass circle -->
+  <circle cx="28" cy="28" r="14" fill="none" stroke="white" stroke-width="4" opacity="0.95"/>
+  <!-- Handle -->
+  <line x1="38" y1="38" x2="52" y2="52" stroke="white" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+  <!-- Upward trend line inside glass -->
+  <polyline points="18,35 24,28 30,31 38,20" fill="none" stroke="url(#trend)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Arrow tip -->
+  <polygon points="38,20 33,22 36,25" fill="#10b981"/>
+</svg>

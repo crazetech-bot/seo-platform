@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tower Club Penang — An Address & View Unmatched</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Sora:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-warm: #FAF8F5;
+    --bg-cream: #F5F1EC;
+    --gold: #A67C2E;
+    --gold-deep: #8B6914;
+    --gold-soft: rgba(166, 124, 46, 0.07);
+    --gold-border: rgba(166, 124, 46, 0.15);
+    --text: #1C1917;
+    --text-body: #44403C;
+    --text-muted: #78716C;
+    --text-light: #A8A29E;
+    --border: #E7E5E4;
+    --border-light: #F0EEEC;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+    --serif: 'Libre Baskerville', Georgia, serif;
+    --sans: 'Sora', system-ui, sans-serif;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --radius: 0px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text-body);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: #fff; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.3rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s var(--ease);
+  }
+
+  nav.scrolled {
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(16px);
+    padding: 0.9rem 5rem;
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+  }
+
+  .nav-logo-name {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--text) !important;
+    color: #fff !important;
+    padding: 0.55rem 1.5rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 5rem;
+    background: var(--bg);
+  }
+
+  .hero-overline {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-overline::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 4vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 4rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .btn-dark {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: var(--text);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.35s var(--ease);
+  }
+
+  .btn-dark:hover { background: var(--gold); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+  .btn-light {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.35s;
+  }
+
+  .btn-light:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 0.4rem;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right img { filter: brightness(0.9) saturate(0.95); }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(255,255,255,0.15), transparent 30%);
+  }
+
+  .hero-floor-badge {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    text-align: right;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .hero-floor-num {
+    font-family: var(--serif);
+    font-size: 4.5rem;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .hero-floor-text {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 7rem 5rem; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    background: var(--bg-warm);
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-image-wrapper { position: relative; }
+
+  .about-image {
+    aspect-ratio: 5/6;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .about-image img { filter: brightness(0.85) saturate(0.9); }
+
+  .about-image-accent {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    width: 50%;
+    height: 50%;
+    border: 1px solid var(--gold-border);
+    z-index: -1;
+  }
+
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .about-feature {
+    padding: 1.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+  }
+
+  .about-feature-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .about-feature-title {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .about-feature-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── FACILITIES ─── */
+  .facilities { background: var(--bg); }
+
+  .facilities-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+
+  .facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+
+  .facility-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+    border: 1px solid var(--border-light);
+  }
+
+  .facility-card img {
+    transition: transform 0.5s var(--ease);
+    filter: brightness(0.75) saturate(0.9);
+  }
+
+  .facility-card:hover img { transform: scale(1.04); filter: brightness(0.55); }
+
+  .facility-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+  }
+
+  .facility-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    z-index: 2;
+  }
+
+  .facility-tag {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.4rem;
+  }
+
+  .facility-name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .facility-desc {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s var(--ease);
+  }
+
+  .facility-card:hover .facility-desc { max-height: 60px; opacity: 1; }
+
+  /* ─── DINING ─── */
+  .dining { background: var(--bg-warm); }
+
+  .dining-header { margin-bottom: 3.5rem; }
+
+  .dining-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+  }
+
+  .dining-card {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    transition: all 0.35s var(--ease);
+    cursor: pointer;
+  }
+
+  .dining-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--gold-border); }
+
+  .dining-card-image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+  }
+
+  .dining-card-image img {
+    filter: brightness(0.8) saturate(0.9);
+    transition: transform 0.5s var(--ease);
+  }
+
+  .dining-card:hover .dining-card-image img { transform: scale(1.04); }
+
+  .dining-card-body { padding: 1.5rem; }
+
+  .dining-card-cuisine {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .dining-card-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .dining-card-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── MEMBERSHIP ─── */
+  .membership { background: var(--bg); }
+
+  .membership-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .membership-header .section-label { justify-content: center; }
+  .membership-header .section-label::before { display: none; }
+  .membership-header .section-desc { margin: 0 auto; }
+
+  .tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .tier {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 2.8rem 2rem;
+    transition: all 0.35s var(--ease);
+    position: relative;
+  }
+
+  .tier.featured { border-color: var(--gold); }
+
+  .tier.featured::before {
+    content: 'Recommended';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    white-space: nowrap;
+  }
+
+  .tier:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+  .tier-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .tier-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .tier-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .tier-features {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .tier-features li {
+    font-size: 0.8rem;
+    color: var(--text-body);
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .tier-features li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .tier-btn {
+    display: block;
+    width: 100%;
+    padding: 0.85rem;
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .tier-btn:hover { background: var(--text); color: #fff; border-color: var(--text); }
+  .tier.featured .tier-btn { background: var(--gold); border-color: var(--gold); color: #fff; }
+  .tier.featured .tier-btn:hover { background: var(--gold-deep); }
+
+  /* ─── GALLERY ─── */
+  .gallery-section {
+    background: var(--bg-warm);
+    padding-bottom: 5rem;
+  }
+
+  .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .gallery-masonry {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 200px 200px 200px;
+    gap: 0.8rem;
+  }
+
+  .gm-1 { grid-column: 1 / 6; grid-row: 1 / 3; }
+  .gm-2 { grid-column: 6 / 9; grid-row: 1 / 2; }
+  .gm-3 { grid-column: 9 / 13; grid-row: 1 / 2; }
+  .gm-4 { grid-column: 6 / 9; grid-row: 2 / 4; }
+  .gm-5 { grid-column: 9 / 13; grid-row: 2 / 3; }
+  .gm-6 { grid-column: 1 / 6; grid-row: 3 / 4; }
+  .gm-7 { grid-column: 9 / 13; grid-row: 3 / 4; }
+
+  .g-item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .g-item img {
+    transition: transform 0.5s var(--ease);
+    filter: brightness(0.85) saturate(0.9);
+  }
+
+  .g-item:hover img { transform: scale(1.04); filter: brightness(0.6); }
+
+  .g-item::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+    color: #fff;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.35s var(--ease);
+  }
+
+  .g-item:hover::after { opacity: 1; transform: translateY(0); }
+
+  /* ─── EVENTS ─── */
+  .events { background: var(--bg); }
+
+  .events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+
+  .events-list { display: flex; flex-direction: column; gap: 1px; background: var(--border-light); }
+
+  .event-row {
+    display: grid;
+    grid-template-columns: 100px 1fr 200px 140px;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.8rem 2rem;
+    background: var(--bg);
+    cursor: pointer;
+    transition: all 0.3s var(--ease);
+  }
+
+  .event-row:hover { background: var(--bg-warm); }
+
+  .event-date-col { text-align: center; }
+
+  .event-date-day {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .event-date-month {
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 0.2rem;
+  }
+
+  .event-content {}
+
+  .event-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .event-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .event-details {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .event-tag-pill {
+    display: inline-block;
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .event-row:hover .event-tag-pill { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--bg-warm); }
+
+  .testimonials-header { text-align: center; margin-bottom: 3.5rem; }
+  .testimonials-header .section-label { justify-content: center; }
+  .testimonials-header .section-label::before { display: none; }
+
+  .testimonials-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .t-card {
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    padding: 2.5rem;
+    transition: all 0.35s var(--ease);
+  }
+
+  .t-card:hover { box-shadow: var(--shadow-md); border-color: var(--gold-border); }
+
+  .t-card-quote {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.3;
+    margin-bottom: 0.8rem;
+  }
+
+  .t-card p {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--text-body);
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+  }
+
+  .t-card-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .t-card-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .t-card-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .t-card-role {
+    font-size: 0.68rem;
+    color: var(--text-light);
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--bg);
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .cta-image {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cta-image img { filter: brightness(0.85) saturate(0.9); }
+
+  .cta-image::before {
+    content: '';
+    position: absolute;
+    inset: 1rem;
+    border: 1px solid var(--gold-border);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .cta-content .section-desc { margin-bottom: 2.5rem; }
+
+  /* ─── PROMO ─── */
+  .promo-bar {
+    background: var(--bg-cream);
+    padding: 3rem 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .promo-bar-text {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .promo-bar-text strong { color: var(--gold); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.5);
+    padding: 5rem 5rem 2.5rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.3fr;
+    gap: 4rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand-icon {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .footer-brand-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  .footer-tagline {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    max-width: 300px;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .footer-socials a {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.6rem;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+
+  .footer-col h4 {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    margin-bottom: 0.6rem;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-contact {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-contact-label {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 0.2rem;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-bottom-links a {
+    color: rgba(255,255,255,0.25);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-bottom-links a:hover { color: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s var(--ease);
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    section { padding: 5rem 2.5rem; }
+    nav { padding: 1rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2.5rem 4rem; }
+    .hero-right { height: 50vh; }
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-image-accent { display: none; }
+    .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+    .dining-grid { grid-template-columns: repeat(2, 1fr); }
+    .tiers { grid-template-columns: repeat(2, 1fr); }
+    .gallery-masonry { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gm-1, .gm-2, .gm-3, .gm-4, .gm-5, .gm-6, .gm-7 {
+      grid-column: auto; grid-row: auto;
+    }
+    .gm-1 { grid-column: span 2; aspect-ratio: 16/9; }
+    .gm-2, .gm-3, .gm-4, .gm-5, .gm-6, .gm-7 { aspect-ratio: 4/3; }
+    .testimonials-track { grid-template-columns: 1fr; max-width: 550px; margin: 0 auto; }
+    .cta-section { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .event-row { grid-template-columns: 80px 1fr 120px; }
+    .event-row > *:nth-child(4) { display: none; }
+    .promo-bar { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero-left { padding: 7rem 1.5rem 3rem; }
+    .hero-actions { flex-direction: column; }
+    .hero-stats { gap: 2rem; }
+    .facilities-grid { grid-template-columns: 1fr; }
+    .dining-grid { grid-template-columns: 1fr; }
+    .tiers { grid-template-columns: 1fr; }
+    .gallery-masonry { grid-template-columns: 1fr; }
+    .gm-1 { grid-column: auto; }
+    .event-row { grid-template-columns: 70px 1fr; }
+    .event-row > *:nth-child(3) { display: none; }
+    .facilities-header, .events-header, .gallery-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    .about-features { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .cta-section { padding: 5rem 1.5rem; }
+    .promo-bar { padding: 2rem 1.5rem; }
+    .hero-floor-badge { bottom: 1.5rem; right: 1.5rem; }
+    .hero-floor-num { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">TC</div>
+    <div class="nav-logo-name">Tower Club Penang</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#dining">Dining</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a class="nav-cta" href="#membership">Join the Club</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-overline">Level 67 &middot; KOMTAR Tower &middot; George Town</p>
+    <h1>An Address &<br>View <em>Unmatched</em></h1>
+    <p class="hero-sub">Penang's premier professionals' club, offering world-class dining, wellness, and leisure — all with breathtaking panoramic views of the Pearl of the Orient.</p>
+    <div class="hero-actions">
+      <a href="#membership" class="btn-dark">Become a Member</a>
+      <a href="#facilities" class="btn-light">Explore Facilities</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">67F</div>
+        <div class="hero-stat-label">Floors Above the City</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Fine Dining Venues</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">12+</div>
+        <div class="hero-stat-label">Premium Facilities</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1200&q=80" alt="Penang Skyline View">
+    <div class="hero-floor-badge">
+      <div class="hero-floor-num">67</div>
+      <div class="hero-floor-text">KOMTAR Tower</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <span class="promo-bar-text"><strong>CIMB Bank Members:</strong> Receive up to RM1,250 in dining credits upon membership signup.</span>
+  <a href="#" class="btn-light" style="padding: 0.6rem 1.5rem; font-size: 0.62rem;">Learn More</a>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-image-wrapper reveal">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900&q=80" alt="Tower Club Interior">
+    </div>
+    <div class="about-image-accent"></div>
+  </div>
+  <div>
+    <p class="section-label reveal">Since 2012</p>
+    <h2 class="section-title reveal">Penang's Most<br>Prestigious Address</h2>
+    <p class="section-desc reveal" style="margin-bottom: 2rem;">Perched atop the iconic KOMTAR Tower, Tower Club Penang is where distinguished professionals gather for extraordinary experiences. From fine dining to wellness, from business meetings to leisure — every moment is elevated.</p>
+    <div class="about-features">
+      <div class="about-feature reveal">
+        <span class="about-feature-icon">&#9826;</span>
+        <div class="about-feature-title">Sky-High Dining</div>
+        <div class="about-feature-desc">Four restaurants serving Chinese, Malay, and international cuisine.</div>
+      </div>
+      <div class="about-feature reveal">
+        <span class="about-feature-icon">&#9734;</span>
+        <div class="about-feature-title">Gym in the Sky</div>
+        <div class="about-feature-desc">Premium workout facilities with sauna and steam bath.</div>
+      </div>
+      <div class="about-feature reveal">
+        <span class="about-feature-icon">&#9830;</span>
+        <div class="about-feature-title">Tower Spa</div>
+        <div class="about-feature-desc">Rejuvenating treatments in the highest spa in Penang.</div>
+      </div>
+      <div class="about-feature reveal">
+        <span class="about-feature-icon">&#9827;</span>
+        <div class="about-feature-title">Business Suites</div>
+        <div class="about-feature-desc">Boardrooms and business centres for the modern professional.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="facilities" id="facilities">
+  <div class="facilities-header">
+    <div>
+      <p class="section-label reveal">World-Class Facilities</p>
+      <h2 class="section-title reveal">Designed for the Exceptional</h2>
+    </div>
+    <a href="#" class="btn-light reveal">View All</a>
+  </div>
+  <div class="facilities-grid">
+    <div class="facility-card reveal">
+      <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=700&q=80" alt="Dining Deck">
+      <div class="facility-info">
+        <div class="facility-tag">Dining</div>
+        <div class="facility-name">The Dining Deck</div>
+        <p class="facility-desc">Exquisite cuisine with panoramic views of the Penang coast.</p>
+      </div>
+    </div>
+    <div class="facility-card reveal">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80" alt="Gym in the Sky">
+      <div class="facility-info">
+        <div class="facility-tag">Wellness</div>
+        <div class="facility-name">Gym in the Sky</div>
+        <p class="facility-desc">State-of-the-art equipment with cloud-level panoramas.</p>
+      </div>
+    </div>
+    <div class="facility-card reveal">
+      <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=700&q=80" alt="Tower Spa">
+      <div class="facility-info">
+        <div class="facility-tag">Relaxation</div>
+        <div class="facility-name">Tower Spa</div>
+        <p class="facility-desc">Penang's highest spa experience with treatment suites.</p>
+      </div>
+    </div>
+    <div class="facility-card reveal">
+      <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=700&q=80" alt="Wine Cellar">
+      <div class="facility-info">
+        <div class="facility-tag">Lounge</div>
+        <div class="facility-name">Wine Cellar & Bar</div>
+        <p class="facility-desc">Curated wines and cocktails in an intimate setting.</p>
+      </div>
+    </div>
+    <div class="facility-card reveal">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&q=80" alt="Business Suites">
+      <div class="facility-info">
+        <div class="facility-tag">Business</div>
+        <div class="facility-name">Business Suites</div>
+        <p class="facility-desc">Boardrooms and meeting spaces for professionals.</p>
+      </div>
+    </div>
+    <div class="facility-card reveal">
+      <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=700&q=80" alt="Entertainment">
+      <div class="facility-info">
+        <div class="facility-tag">Leisure</div>
+        <div class="facility-name">Karaoke & Games</div>
+        <p class="facility-desc">Premium karaoke suites, billiards, and card rooms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DINING -->
+<section class="dining" id="dining">
+  <div class="dining-header">
+    <p class="section-label reveal">Culinary Excellence</p>
+    <h2 class="section-title reveal">Dining Above the Clouds</h2>
+    <p class="section-desc reveal">Four distinct restaurants, each offering a unique culinary journey with breathtaking views of George Town and the Andaman Sea.</p>
+  </div>
+  <div class="dining-grid">
+    <div class="dining-card reveal">
+      <div class="dining-card-image">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Imperial Court">
+      </div>
+      <div class="dining-card-body">
+        <div class="dining-card-cuisine">Chinese Fine Dining</div>
+        <div class="dining-card-name">Imperial Court</div>
+        <div class="dining-card-desc">Authentic Cantonese and imperial Chinese cuisine by master chefs.</div>
+      </div>
+    </div>
+    <div class="dining-card reveal">
+      <div class="dining-card-image">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="UMI">
+      </div>
+      <div class="dining-card-body">
+        <div class="dining-card-cuisine">Malay Heritage</div>
+        <div class="dining-card-name">UMI</div>
+        <div class="dining-card-desc">Traditional Malay flavours reimagined with contemporary flair.</div>
+      </div>
+    </div>
+    <div class="dining-card reveal">
+      <div class="dining-card-image">
+        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb51f3a?w=600&q=80" alt="TOP View">
+      </div>
+      <div class="dining-card-body">
+        <div class="dining-card-cuisine">International</div>
+        <div class="dining-card-name">TOP View Restaurant</div>
+        <div class="dining-card-desc">Contemporary international fare with the island's most stunning panorama.</div>
+      </div>
+    </div>
+    <div class="dining-card reveal">
+      <div class="dining-card-image">
+        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&q=80" alt="Coco Cabana">
+      </div>
+      <div class="dining-card-body">
+        <div class="dining-card-cuisine">Bar & Bistro</div>
+        <div class="dining-card-name">Coco Cabana</div>
+        <div class="dining-card-desc">Relaxed dining and handcrafted cocktails for evening unwinding.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="membership">
+  <div class="membership-header">
+    <p class="section-label reveal">Membership</p>
+    <h2 class="section-title reveal">Elevate Your Lifestyle</h2>
+    <p class="section-desc reveal">Three membership tiers crafted for every stage of your professional journey. Each unlocks access to our sky-high sanctuary.</p>
+  </div>
+  <div class="tiers">
+    <div class="tier reveal">
+      <div class="tier-label">Individual</div>
+      <div class="tier-title">Personal Membership</div>
+      <div class="tier-desc">A personal retreat above the city for the discerning professional.</div>
+      <ul class="tier-features">
+        <li>Full club access</li>
+        <li>Dining privileges</li>
+        <li>Gym & Spa access</li>
+        <li>Member events</li>
+        <li>Reciprocal clubs</li>
+      </ul>
+      <a href="#" class="tier-btn">Enquire Now</a>
+    </div>
+    <div class="tier featured reveal">
+      <div class="tier-label">Corporate</div>
+      <div class="tier-title">Corporate Membership</div>
+      <div class="tier-desc">Ideal for entertaining clients and rewarding your team at the highest level.</div>
+      <ul class="tier-features">
+        <li>Multiple nominee access</li>
+        <li>Priority boardroom booking</li>
+        <li>Corporate dining packages</li>
+        <li>Event hosting privileges</li>
+        <li>VIP guest access</li>
+        <li>Global reciprocal network</li>
+      </ul>
+      <a href="#" class="tier-btn">Enquire Now</a>
+    </div>
+    <div class="tier reveal">
+      <div class="tier-label">Ordinary</div>
+      <div class="tier-title">Ordinary Membership</div>
+      <div class="tier-desc">A flexible option for those who want to enjoy the club on their own terms.</div>
+      <ul class="tier-features">
+        <li>Club access</li>
+        <li>Dining privileges</li>
+        <li>Leisure facilities</li>
+        <li>Selected events</li>
+        <li>Guest passes</li>
+      </ul>
+      <a href="#" class="tier-btn">Enquire Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="events-header">
+    <div>
+      <p class="section-label reveal">What's Happening</p>
+      <h2 class="section-title reveal">Upcoming Events</h2>
+    </div>
+    <a href="#" class="btn-light reveal">View All Events</a>
+  </div>
+  <div class="events-list reveal">
+    <div class="event-row">
+      <div class="event-date-col">
+        <div class="event-date-day">18</div>
+        <div class="event-date-month">Apr 2026</div>
+      </div>
+      <div class="event-content">
+        <div class="event-title">Grand Wine Pairing Dinner</div>
+        <div class="event-desc">An exclusive five-course dinner paired with premium wines from Bordeaux and Tuscany.</div>
+      </div>
+      <div class="event-details">7:30 PM<br>Imperial Court</div>
+      <div><span class="event-tag-pill">Members Only</span></div>
+    </div>
+    <div class="event-row">
+      <div class="event-date-col">
+        <div class="event-date-day">25</div>
+        <div class="event-date-month">Apr 2026</div>
+      </div>
+      <div class="event-content">
+        <div class="event-title">CEO Roundtable Series</div>
+        <div class="event-desc">An intimate session with Penang's top business leaders on growth and innovation.</div>
+      </div>
+      <div class="event-details">6:00 PM<br>Boardroom</div>
+      <div><span class="event-tag-pill">By Invitation</span></div>
+    </div>
+    <div class="event-row">
+      <div class="event-date-col">
+        <div class="event-date-day">10</div>
+        <div class="event-date-month">May 2026</div>
+      </div>
+      <div class="event-content">
+        <div class="event-title">Annual Members' Gala</div>
+        <div class="event-desc">Live music, gourmet dining, and celebrations high above George Town.</div>
+      </div>
+      <div class="event-details">7:00 PM<br>Sky Lounge</div>
+      <div><span class="event-tag-pill">Open to Guests</span></div>
+    </div>
+    <div class="event-row">
+      <div class="event-date-col">
+        <div class="event-date-day">22</div>
+        <div class="event-date-month">May 2026</div>
+      </div>
+      <div class="event-content">
+        <div class="event-title">Wellness & Mindfulness Retreat</div>
+        <div class="event-desc">A full day of yoga, guided meditation, and spa treatments at Level 67.</div>
+      </div>
+      <div class="event-details">9:00 AM<br>Tower Spa</div>
+      <div><span class="event-tag-pill">Limited Seats</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <p class="section-label reveal">Our Spaces</p>
+      <h2 class="section-title reveal">Life at Tower Club</h2>
+    </div>
+    <a href="#" class="btn-light reveal">View All Photos</a>
+  </div>
+  <div class="gallery-masonry">
+    <div class="g-item gm-1 reveal" data-label="The Sky Lounge &middot; Level 67">
+      <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=1200&q=80" alt="Sky Lounge">
+    </div>
+    <div class="g-item gm-2 reveal" data-label="Private Dining">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Private Dining">
+    </div>
+    <div class="g-item gm-3 reveal" data-label="Wine Cellar">
+      <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=600&q=80" alt="Wine Cellar">
+    </div>
+    <div class="g-item gm-4 reveal" data-label="Penang Panorama">
+      <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80" alt="Penang View">
+    </div>
+    <div class="g-item gm-5 reveal" data-label="Spa & Wellness">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80" alt="Spa">
+    </div>
+    <div class="g-item gm-6 reveal" data-label="Member's Lounge">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Lounge">
+    </div>
+    <div class="g-item gm-7 reveal" data-label="Rooftop Terrace">
+      <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&q=80" alt="Terrace">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header">
+    <p class="section-label reveal">Member Voices</p>
+    <h2 class="section-title reveal">What Our Members Say</h2>
+  </div>
+  <div class="testimonials-track">
+    <div class="t-card reveal">
+      <div class="t-card-quote">&ldquo;</div>
+      <p>Tower Club has become my second office and sanctuary. The views are breathtaking and the staff treats you like family.</p>
+      <div class="t-card-author">
+        <div class="t-card-avatar">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="">
+        </div>
+        <div>
+          <div class="t-card-name">David Tan</div>
+          <div class="t-card-role">CEO, TechVenture Asia</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-card-quote">&ldquo;</div>
+      <p>From the Imperial Court dinners to the wellness facilities — every visit reminds me why I joined. Truly world-class.</p>
+      <div class="t-card-author">
+        <div class="t-card-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="">
+        </div>
+        <div>
+          <div class="t-card-name">Sarah Lim</div>
+          <div class="t-card-role">Managing Partner, Lim & Associates</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-card-quote">&ldquo;</div>
+      <p>The corporate membership has been invaluable for client entertainment. Nothing compares to dining at Level 67.</p>
+      <div class="t-card-author">
+        <div class="t-card-avatar">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="">
+        </div>
+        <div>
+          <div class="t-card-name">James Wong</div>
+          <div class="t-card-role">Director, Horizon Holdings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-image reveal">
+    <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=1000&q=80" alt="Penang View">
+  </div>
+  <div class="cta-content">
+    <p class="section-label reveal">Begin Your Journey</p>
+    <h2 class="section-title reveal">Experience Penang<br>from the Top</h2>
+    <p class="section-desc reveal">Join Tower Club Penang and discover a lifestyle of unmatched elegance, connection, and panoramic wonder. Membership is by application.</p>
+    <div class="reveal">
+      <a href="#" class="btn-dark">Apply for Membership</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <div class="footer-brand-icon">TC</div>
+        <div class="footer-brand-name">Tower Club Penang</div>
+      </div>
+      <p class="footer-tagline">A professionals' club at the pinnacle of KOMTAR Tower — where business, lifestyle, and breathtaking views converge.</p>
+      <div class="footer-socials">
+        <a href="#">Fb</a>
+        <a href="#">Ig</a>
+        <a href="#">Li</a>
+        <a href="#">Yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>The Club</h4>
+      <a href="#">About Us</a>
+      <a href="#">Facilities</a>
+      <a href="#">Membership</a>
+      <a href="#">Events</a>
+      <a href="#">Gallery</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Dining</h4>
+      <a href="#">Imperial Court</a>
+      <a href="#">UMI</a>
+      <a href="#">TOP View</a>
+      <a href="#">Coco Cabana</a>
+      <a href="#">Wine Cellar</a>
+      <a href="#">Tea Lounge</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact">
+        <div class="footer-contact-label">Address</div>
+        Level 57-67, KOMTAR Tower<br>No. 1 Jalan Penang<br>10000 George Town, Penang
+      </div>
+      <div class="footer-contact">
+        <div class="footer-contact-label">Phone</div>
+        +604 375 9898
+      </div>
+      <div class="footer-contact">
+        <div class="footer-contact-label">Email</div>
+        enquiries@towerclubpenang.com
+      </div>
+      <div class="footer-contact">
+        <div class="footer-contact-label">Hours</div>
+        Daily: 8:00 AM – 12:00 AM
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Tower Club Penang. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 50);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>

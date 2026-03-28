@@ -1,0 +1,65 @@
+{
+    "name": "crazetech/seo-platform",
+    "type": "project",
+    "description": "SEO Automation Platform - Keyword Research, On-Page Optimization, Rank Tracking",
+    "keywords": ["seo", "keyword-research", "laravel"],
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "barryvdh/laravel-dompdf": "^3.1",
+        "davechild/textstatistics": "^1.0",
+        "google/apiclient": "^2.15",
+        "laravel/framework": "^12.0",
+        "laravel/socialite": "^5.0",
+        "laravel/tinker": "*",
+        "masterminds/html5": "^2.10",
+        "phpoffice/phpword": "^1.4",
+        "symfony/css-selector": "^7.4",
+        "symfony/dom-crawler": "^7.4"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/pint": "^1.0",
+        "laravel/sail": "^1.26",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
